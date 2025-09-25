@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-4">Reviews Ratings Chart</h1>
+
+        <!-- Hidden div to store data from Flask -->
+        <div id="chartData" 
+             data-products='{{ product_names|tojson }}' 
+             data-ratings='{{ ratings|tojson }}'>
+        </div>
+
+        <canvas id="reviewsChart" width="400" height="150"></canvas>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+    // Read data from the hidden div
+    const chartDiv = document.getElementById('chartData');
+    const productNames = JSON.parse(chartDiv.dataset.products);
+    const ratings = JSON.parse(chartDiv.dataset.ratings);
+
+    // Create the chart
+    const ctx = document.getElementById('reviewsChart').getContext('2d');
+    const reviewsChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: productNames,
+            datasets: [{
+                label: 'Ratings',
+                data: ratings,
+                backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true, max: 5 } }
+        }
+    });
+    </script>
+</body>
+</html>
